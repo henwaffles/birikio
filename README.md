@@ -19,13 +19,16 @@ Nesne Tabanlı Programlama dersi projesi · Mert Tunç Pervane, Rızkullah Yasin
 - **Otomatik bütçe:** Son 3 ayda gelen paranın %80'i; gelirin en az %20'si birikime kalır. İstenirse elle belirlenir.
 - **Güvenli giriş:** SHA-256 + salt ile hash'lenmiş şifre, 3 hatalı denemede kilit.
 
-## Hazır sürümü çalıştırma
-1. Bilgisayarında Java 17 veya üstü kurulu olmalı (`java -version` ile kontrol edebilirsin).
-2. [Releases](https://github.com/henwaffles/birikio/releases) sayfasından `birikio.jar` dosyasını indir.
-3. Çift tıkla ya da terminalde çalıştır:
-   ```
-   java -jar birikio.jar
-   ```
+## İndirme
+[Releases](https://github.com/henwaffles/birikio/releases/latest) sayfasından sistemine uygun dosyayı indir:
+
+| Sistem | Dosya | Nasıl açılır |
+|---|---|---|
+| **Windows** | `Birikio-1.0-windows.zip` | Zip'i aç, `Birikio` klasöründeki `Birikio.exe`'yi çalıştır. Java gerekmez. |
+| **macOS (M1/M2/M3)** | `Birikio-1.0-mac.dmg` | Uygulamayı Applications klasörüne sürükle. Java gerekmez. |
+| **Diğer** | `birikio.jar` | Java 17 veya üstü gerekir: `java -jar birikio.jar` |
+
+Uygulama imzalı olmadığı için ilk açılışta uyarı çıkabilir. Windows'ta "Ek bilgi → Yine de çalıştır", macOS'ta uygulamaya sağ tık → "Aç".
 
 ## Ekranlar
 | Tahmin ve birikim planı | Hedefler |
@@ -41,6 +44,8 @@ Nesne Tabanlı Programlama dersi projesi · Mert Tunç Pervane, Rızkullah Yasin
 4. `src/main/java/com/birikio/Main.java` dosyasını aç, yeşil ▶ butonuna bas.
 
 Jar'ı kendin üretmek istersen: `mvn package` → `target/birikio-1.0.jar`
+
+Windows sürümü GitHub Actions ile üretilir: Actions → "Windows sürümü" → Run workflow.
 
 ## Demo senaryosu
 Simüle veri: İstanbul'da ailesiyle yaşayan, yarı zamanlı çalışan bir üniversite öğrencisinin son 24 ayı (24 ayda yaklaşık 1.600 hareket; maaş, KYK bursu, harçlık, market, yemekhane, kafe, sipariş, abonelikler...).
