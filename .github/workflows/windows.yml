@@ -1,0 +1,37 @@
+# Windows sürümünü (Birikio.exe) GitHub'ın Windows makinesinde üretir.
+# Çalıştırmak için: GitHub'da Actions sekmesi -> "Windows sürümü" -> Run workflow
+name: Windows sürümü
+
+on:
+  workflow_dispatch:
+
+jobs:
+  paketle:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+
+      - name: Jar dosyasını derle
+        run: mvn -B -q package
+
+      - name: Birikio.exe üret (Java içinde gömülü)
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force girdi | Out-Null
+          Copy-Item target/birikio-1.0.jar girdi/birikio.jar
+          jpackage --type app-image --name Birikio --app-version 1.0 `
+            --input girdi --main-jar birikio.jar --main-class com.birikio.Main `
+            --icon paket/birikio.ico `
+            --add-modules java.base,java.desktop,java.logging `
+            --dest cikti
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Birikio-1.0-windows
+          path: cikti/
