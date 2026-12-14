@@ -1,7 +1,10 @@
 # Birikio
 
-**Akıllı harcama tahmini ve birikim otomasyonu.**
-Diğer uygulamalar paranın nereye gittiğini gösterir; Birikio, alışkanlıkların aynı kalırsa ne olacağını öngörür ve ne kadar biriktirebileceğini söyler.
+Banka hareketlerinden gelecek ayın harcamasını tahmin eden bir Java masaüstü uygulaması. Harcamaları kategorilere ayırır, gelecek ayı enflasyonu hesaba katarak aralık olarak tahmin eder, bütçe aşılacaksa nereden kısılacağını TL olarak söyler.
+
+Nesne Tabanlı Programlama dersi projesi · Mert Tunç Pervane, Rızkullah Yasin Balkış, Yavuz Buğra Sorguç
+
+![Pano](ekran/pano.png)
 
 ## Özellikler
 - **Gelecek ay tahmini:** Geçmiş harcamalar seçilen enflasyon endeksiyle (TÜFE veya İTO) arındırılır; trend ve mevsimsellikle bir sonraki ayın gideri **aralık** olarak tahmin edilir.
@@ -16,19 +19,36 @@ Diğer uygulamalar paranın nereye gittiğini gösterir; Birikio, alışkanlıkl
 - **Otomatik bütçe:** Son 3 ayda gelen paranın %80'i; gelirin en az %20'si birikime kalır. İstenirse elle belirlenir.
 - **Güvenli giriş:** SHA-256 + salt ile hash'lenmiş şifre, 3 hatalı denemede kilit.
 
-## Kurulum (IntelliJ IDEA)
+## Hazır sürümü çalıştırma
+1. Bilgisayarında Java 17 veya üstü kurulu olmalı (`java -version` ile kontrol edebilirsin).
+2. [Releases](https://github.com/henwaffles/birikio/releases) sayfasından `birikio.jar` dosyasını indir.
+3. Çift tıkla ya da terminalde çalıştır:
+   ```
+   java -jar birikio.jar
+   ```
+
+## Ekranlar
+| Tahmin ve birikim planı | Hedefler |
+|---|---|
+| ![Tahmin](ekran/tahmin.png) | ![Hedefler](ekran/hedef.png) |
+
+![Fırsat maliyeti](ekran/firsat.png)
+
+## Kaynak koddan çalıştırma (IntelliJ IDEA)
 1. IntelliJ'de **File → Open** ile bu klasörü (`pom.xml`'in olduğu yer) aç. "Maven projesi olarak aç" sorusuna **Evet** de.
 2. Sağ alttaki indirme çubuğunun bitmesini bekle (FlatLaf tema kütüphanesi otomatik iner).
 3. **File → Project Structure → SDK**: Java 17 veya üstü seçili olmalı.
 4. `src/main/java/com/birikio/Main.java` dosyasını aç, yeşil ▶ butonuna bas.
 
+Jar'ı kendin üretmek istersen: `mvn package` → `target/birikio-1.0.jar`
+
 ## Demo senaryosu
-Simüle veri: İstanbul'da ailesiyle yaşayan, yarı zamanlı çalışan bir üniversite öğrencisinin son 24 ayı (ayda 55-75 hareket; maaş, KYK bursu, harçlık, market, yemekhane, kafe, sipariş, abonelikler...).
+Simüle veri: İstanbul'da ailesiyle yaşayan, yarı zamanlı çalışan bir üniversite öğrencisinin son 24 ayı (24 ayda yaklaşık 1.600 hareket; maaş, KYK bursu, harçlık, market, yemekhane, kafe, sipariş, abonelikler...).
 
 1. Giriş ekranında yeni kullanıcı oluştur, **Kayıt Ol**. Bütçe sorulmaz: hesaba gelen paranın %80'i olarak otomatik hesaplanır (demo verisinde ~20.600 TL). İstenirse Ayarlar'dan elle belirlenir.
 2. **Pano:** Bu ay gelen/harcanan, bütçe aşımı, ay sonu projeksiyonu, olağandışı harcama (MEDIAMARKT) uyarıları.
 3. **Canlı Akışı Başlat:** Her 2,5 saniyede yeni harcama gelir, grafikler güncellenir. Her 5 hareketten biri bilerek bozuk gönderilir; sistem günlüğünde yakalandığı görülür, program çökmez.
-4. **İşlemler → İşlem Ekle:** Tutara "abc" yaz → form kapanmadan hata gösterilir. Doğru girince işlem eklenir, tüm ekranlar güncellenir. Bir satır seç → "Kategoriyi Düzelt ve Öğret".
+4. **İşlemler → İşlem Ekle:** Tutara "abc" yaz → form kapanmadan hata gösterilir. Doğru girince işlem eklenir, tüm ekranlar güncellenir. Bir satır seç → "Kategoriyi Düzelt". Elle eklenen bir işlem seçilip "Sil" ile silinebilir.
 5. **Tahmin & Birikim:** Gelecek ay aralığı, birikim planı (açığı kapatıyor), model doğrulama, abonelikler.
 6. **Hedefler:** "Yaz tatili – 30000" yaz (nokta otomatik gelir: 30.000) → şu gidişle 7 ay, birikim planıyla 6 ay.
 7. **Fırsat Maliyeti:** "Alışveriş", "Son 24 ay", "10 yıl sonra" seçerek altın/dolar/hisse/mevduat karşılaştırması.
